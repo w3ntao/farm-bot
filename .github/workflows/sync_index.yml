@@ -1,9 +1,9 @@
-name: sync-index-daily
+name: sync_index
 
 on:
   schedule:
-    # Runs at 18:00 Beijing
-    # GitHub Actions cron uses UTC, so 10:00 UTC = 18:00 Beijing.
+    # Runs hourly from 18:11 through 00:11 Beijing.
+    # GitHub Actions cron uses UTC, so 10:11-16:11 UTC = 18:11-00:11 Beijing.
     - cron: "11 10-16 * * *"
   workflow_dispatch:
 
@@ -16,7 +16,7 @@ env:
   GH_TOKEN: ${{ github.token }}
 
 jobs:
-  sync-index:
+  sync_index:
     runs-on: ubuntu-latest
 
     steps:
@@ -45,10 +45,10 @@ jobs:
         run: |
           bash quant-tracer/configure.sh
 
-      - name: Sync index members daily
+      - name: Sync index members
         working-directory: quant-tracer
         run: |
-          python index_util.py --daily_sync
+          python -u -X faulthandler index_util.py --sync_index
 
       - name: Commit index history changes
         run: |
@@ -59,5 +59,5 @@ jobs:
             exit 0
           fi
 
-          python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[sync-daily] update index members"
-          python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -issue "[sync-daily] 中证指数成份股更新" "daily"
+          python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[sync-index] update index members"
+          python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -issue "[sync-index] 指数成份股更新" "daily"
