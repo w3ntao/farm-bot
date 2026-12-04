@@ -40,12 +40,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Checkout farm
+      - name: Checkout farm-figure
         uses: actions/checkout@v4
         with:
-          repository: w3ntao/farm
+          repository: w3ntao/farm-figure
           token: ${{ secrets.KEY_QUANT_TRACER_RECUR }}
-          path: farm
+          path: farm-figure
           fetch-depth: 0
           persist-credentials: true
 
@@ -57,10 +57,10 @@ jobs:
         working-directory: quant-tracer
         run: |
           python quant_tracer.py --temperature
-          mv temperature_*.png ../farm/temperature/
+          mv temperature_*.png ../farm-figure/temperature/
 
       - name: Commit changes
         run: |
-          cd farm
+          cd farm-figure
           git add temperature
           python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[ci-bot] daily temperature"

@@ -41,12 +41,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Checkout farm
+      - name: Checkout farm-figure
         uses: actions/checkout@v4
         with:
-          repository: w3ntao/farm
+          repository: w3ntao/farm-figure
           token: ${{ secrets.KEY_QUANT_TRACER_RECUR }}
-          path: farm
+          path: farm-figure
           fetch-depth: 0
           persist-credentials: true
 
@@ -57,7 +57,7 @@ jobs:
       - name: Trace equal
         working-directory: quant-tracer
         run: |
-          if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && python github_helper.py -recent_modify ../farm/equal50/kechuang50_01.png; then
+          if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && python github_helper.py -recent_modify ../farm-figure/equal50/kechuang50_01.png; then
             echo "recently modified, skip equal buy"
             exit 0
           fi
@@ -67,11 +67,11 @@ jobs:
           python quant_tracer.py --equal300
           python quant_tracer.py --equal500
 
-          mv kechuang50_*.png    ../farm/equal50/
-          mv zhongzheng100_*.png ../farm/equal100/
-          mv hushen300_*.png     ../farm/equal300/
-          mv zhongzheng500_*.png ../farm/equal500/
+          mv kechuang50_*.png    ../farm-figure/equal50/
+          mv zhongzheng100_*.png ../farm-figure/equal100/
+          mv hushen300_*.png     ../farm-figure/equal300/
+          mv zhongzheng500_*.png ../farm-figure/equal500/
 
-          cd ../farm
+          cd ../farm-figure
           git add equal*
           python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[ci-bot] weekly equal buy"

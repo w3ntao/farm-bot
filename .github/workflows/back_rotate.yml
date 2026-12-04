@@ -42,12 +42,12 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Checkout farm
+      - name: Checkout farm-figure
         uses: actions/checkout@v4
         with:
-          repository: w3ntao/farm
+          repository: w3ntao/farm-figure
           token: ${{ secrets.KEY_QUANT_TRACER_RECUR }}
-          path: farm
+          path: farm-figure
           fetch-depth: 0
           persist-credentials: true
 
@@ -58,14 +58,14 @@ jobs:
       - name: Trace stocks
         working-directory: quant-tracer
         run: |
-          if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && python github_helper.py -recent_modify ../farm/back_rotate/back_rotate_01.png; then
+          if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]] && python github_helper.py -recent_modify ../farm-figure/back_rotate/back_rotate_01.png; then
             echo "recently modified, skip back_rotate"
             exit 0
           fi
 
           python quant_tracer.py --back_rotate
-          mv -f back_rotate_*.png ../farm/back_rotate/
+          mv -f back_rotate_*.png ../farm-figure/back_rotate/
 
-          cd ../farm
+          cd ../farm-figure
           git add back_rotate
           python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[ci-bot] daily back_rotate"
