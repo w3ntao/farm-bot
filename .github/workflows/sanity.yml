@@ -31,19 +31,19 @@ jobs:
           submodules: recursive
           persist-credentials: true
 
-      - name: Checkout farm
+      - name: Checkout farm-text
         uses: actions/checkout@v4
         with:
-          repository: w3ntao/farm
+          repository: w3ntao/farm-text
           token: ${{ secrets.KEY_QUANT_TRACER_RECUR }}
-          path: farm
+          path: farm-text
           fetch-depth: 0
           persist-credentials: true
 
       - name: Test token auth
         run: |
           git -C quant-tracer/index_history push --dry-run origin HEAD:refs/heads/foo
-          git -C farm push --dry-run origin HEAD:refs/heads/foo
+          git -C farm-text push --dry-run origin HEAD:refs/heads/foo
 
       - name: Prepare quant-tracer
         run: |
