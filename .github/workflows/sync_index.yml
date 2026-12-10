@@ -4,7 +4,7 @@ on:
   schedule:
     # Runs hourly from 18:11 through 00:11 Beijing.
     # GitHub Actions cron uses UTC, so 10:11-16:11 UTC = 18:11-00:11 Beijing.
-    - cron: "11 10-16 * * *"
+    - cron: "11 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -60,4 +60,3 @@ jobs:
           fi
 
           python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[sync-index] update index members"
-          python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -issue "[sync-index] 指数成份股更新" "daily"
