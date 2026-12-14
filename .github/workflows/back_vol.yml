@@ -1,4 +1,4 @@
-name: back_volatility
+name: back_vol
 
 on:
   schedule:
