@@ -1,6 +1,6 @@
 name: downloader
 
-run-name: DL-${{ inputs.run_title }}
+run-name: ${{ inputs.run_title }}
 
 on:
   workflow_dispatch:

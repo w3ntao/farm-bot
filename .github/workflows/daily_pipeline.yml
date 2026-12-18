@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: daily_pipeline
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -66,11 +66,6 @@ jobs:
           if [[ "${GITHUB_EVENT_NAME}" == "schedule" ]]; then
             if ! python index_util.py --trade_today; then
               echo "Today is not a trading day; skip daily pipeline."
-              exit 0
-            fi
-
-            if python github_helper.py --today_cache_tag_created; then
-              echo "Pipeline already running; skip this schedule."
               exit 0
             fi
           fi
