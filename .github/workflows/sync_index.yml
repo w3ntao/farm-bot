@@ -2,8 +2,6 @@ name: sync_index
 
 on:
   schedule:
-    # Runs hourly from 18:11 through 00:11 Beijing.
-    # GitHub Actions cron uses UTC, so 10:11-16:11 UTC = 18:11-00:11 Beijing.
     - cron: "11 * * * *"
   workflow_dispatch:
 
