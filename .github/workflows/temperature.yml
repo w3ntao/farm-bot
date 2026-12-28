@@ -54,13 +54,25 @@ jobs:
           bash quant-tracer/configure.sh
 
       - name: Trace temperature
+        id: trace
         working-directory: quant-tracer
         run: |
           python quant_tracer.py --temperature
-          mv temperature_*.png ../farm-figure/temperature/
+
+          shopt -s nullglob
+          temperature_images=(temperature_*.png)
+          if ((${#temperature_images[@]} == 0)); then
+            echo "generated=false" >> "$GITHUB_OUTPUT"
+            echo "No temperature images were generated. Skipping the commit."
+            exit 0
+          fi
+
+          echo "generated=true" >> "$GITHUB_OUTPUT"
 
       - name: Commit changes
+        if: steps.trace.outputs.generated == 'true'
         run: |
+          mv quant-tracer/temperature_*.png farm-figure/temperature/
           cd farm-figure
           git add temperature
           python "$GITHUB_WORKSPACE"/quant-tracer/github_helper.py -commit "[ci-bot] daily temperature"
